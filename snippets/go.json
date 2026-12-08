@@ -1,0 +1,143 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "package main",
+    "body": [
+      "package main",
+      "",
+      "func main() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "iferr": {
+    "prefix": "iferr",
+    "description": "if err != nil",
+    "body": [
+      "if err != nil {",
+      "\treturn ${1:err}",
+      "}"
+    ]
+  },
+  "iferr wrap": {
+    "prefix": "ierr",
+    "description": "if err != nil, wrapped",
+    "body": [
+      "if err != nil {",
+      "\treturn fmt.Errorf(\"${1:doing thing}: %w\", err)",
+      "}"
+    ]
+  },
+  "func": {
+    "prefix": "fn",
+    "description": "function",
+    "body": [
+      "func ${1:name}(${2}) ${3:error} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "method": {
+    "prefix": "meth",
+    "description": "method",
+    "body": [
+      "func (${1:r} *${2:Type}) ${3:Name}(${4}) ${5:error} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "struct": {
+    "prefix": "st",
+    "description": "struct",
+    "body": [
+      "type ${1:Name} struct {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "interface": {
+    "prefix": "iface",
+    "description": "interface",
+    "body": [
+      "type ${1:Name} interface {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "table test": {
+    "prefix": "tt",
+    "description": "table-driven test",
+    "body": [
+      "func Test${1:Name}(t *testing.T) {",
+      "\ttests := []struct {",
+      "\t\tname string",
+      "\t\t$2",
+      "\t}{",
+      "\t\t{name: \"${3:case}\"},",
+      "\t}",
+      "\tfor _, tc := range tests {",
+      "\t\tt.Run(tc.name, func(t *testing.T) {",
+      "\t\t\t$0",
+      "\t\t})",
+      "\t}",
+      "}"
+    ]
+  },
+  "goroutine": {
+    "prefix": "go",
+    "description": "goroutine",
+    "body": [
+      "go func() {",
+      "\t$0",
+      "}()"
+    ]
+  },
+  "defer": {
+    "prefix": "def",
+    "description": "defer func",
+    "body": [
+      "defer func() {",
+      "\t$0",
+      "}()"
+    ]
+  },
+  "for range": {
+    "prefix": "forr",
+    "description": "for range",
+    "body": [
+      "for ${1:_, v} := range ${2:items} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "select": {
+    "prefix": "sel",
+    "description": "select",
+    "body": [
+      "select {",
+      "case ${1:v} := <-${2:ch}:",
+      "\t$0",
+      "case <-ctx.Done():",
+      "\treturn ctx.Err()",
+      "}"
+    ]
+  },
+  "with mutex": {
+    "prefix": "lock",
+    "description": "lock / defer unlock",
+    "body": [
+      "${1:mu}.Lock()",
+      "defer $1.Unlock()",
+      "$0"
+    ]
+  },
+  "context": {
+    "prefix": "ctx",
+    "description": "context with timeout",
+    "body": [
+      "ctx, cancel := context.WithTimeout(${1:ctx}, ${2:5 * time.Second})",
+      "defer cancel()",
+      "$0"
+    ]
+  }
+}

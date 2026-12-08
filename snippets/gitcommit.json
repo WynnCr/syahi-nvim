@@ -1,0 +1,16 @@
+{
+  "breaking": {
+    "prefix": "break",
+    "description": "BREAKING CHANGE footer",
+    "body": [
+      "BREAKING CHANGE: ${1:what changes and how to migrate}"
+    ]
+  },
+  "co-author": {
+    "prefix": "coauth",
+    "description": "Co-authored-by trailer",
+    "body": [
+      "Co-authored-by: ${1:Name} <${2:email}>"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "cargo package": {
+    "prefix": "cpkg",
+    "description": "Cargo [package]",
+    "body": [
+      "[package]",
+      "name = \"${1:name}\"",
+      "version = \"0.1.0\"",
+      "edition = \"2024\"",
+      "",
+      "[dependencies]",
+      "$0"
+    ]
+  },
+  "cargo dependency": {
+    "prefix": "dep",
+    "description": "dependency with features",
+    "body": [
+      "${1:crate} = { version = \"${2:1}\", features = [$3] }"
+    ]
+  },
+  "cargo workspace": {
+    "prefix": "cws",
+    "description": "Cargo workspace",
+    "body": [
+      "[workspace]",
+      "resolver = \"3\"",
+      "members = [\"${1:crates/*}\"]",
+      "",
+      "[workspace.dependencies]",
+      "$0"
+    ]
+  },
+  "cargo release profile": {
+    "prefix": "crel",
+    "description": "optimized release profile",
+    "body": [
+      "[profile.release]",
+      "opt-level = 3",
+      "lto = \"fat\"",
+      "codegen-units = 1",
+      "panic = \"abort\"",
+      "strip = true"
+    ]
+  },
+  "cargo bin": {
+    "prefix": "cbin",
+    "description": "[[bin]]",
+    "body": [
+      "[[bin]]",
+      "name = \"${1:name}\"",
+      "path = \"src/${2:main}.rs\""
+    ]
+  },
+  "pyproject": {
+    "prefix": "pyproj",
+    "description": "pyproject [project]",
+    "body": [
+      "[project]",
+      "name = \"${1:name}\"",
+      "version = \"0.1.0\"",
+      "requires-python = \">=3.11\"",
+      "dependencies = [$0]"
+    ]
+  },
+  "array of tables": {
+    "prefix": "aot",
+    "description": "[[table]]",
+    "body": [
+      "[[${1:name}]]",
+      "$0"
+    ]
+  },
+  "table": {
+    "prefix": "tbl",
+    "description": "[table]",
+    "body": [
+      "[${1:name}]",
+      "$0"
+    ]
+  }
+}

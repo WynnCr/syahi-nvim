@@ -1,0 +1,132 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "main",
+    "body": [
+      "const std = @import(\"std\");",
+      "",
+      "pub fn main() !void {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "fn": {
+    "prefix": "fn",
+    "description": "function",
+    "body": [
+      "fn ${1:name}(${2}) ${3:void} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "pub fn": {
+    "prefix": "pfn",
+    "description": "pub function",
+    "body": [
+      "pub fn ${1:name}(${2}) ${3:!void} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "test": {
+    "prefix": "test",
+    "description": "test block",
+    "body": [
+      "test \"${1:name}\" {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "struct": {
+    "prefix": "st",
+    "description": "struct",
+    "body": [
+      "const ${1:Name} = struct {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "enum": {
+    "prefix": "en",
+    "description": "enum",
+    "body": [
+      "const ${1:Name} = enum {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "for": {
+    "prefix": "for",
+    "description": "for loop",
+    "body": [
+      "for (${1:items}) |${2:item}| {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "for index": {
+    "prefix": "fori",
+    "description": "for with index",
+    "body": [
+      "for (${1:items}, 0..) |${2:item}, ${3:i}| {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "while": {
+    "prefix": "wh",
+    "description": "while",
+    "body": [
+      "while (${1:cond}) : (${2:i += 1}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "defer": {
+    "prefix": "def",
+    "description": "defer",
+    "body": [
+      "defer ${1:allocator.free(x)};"
+    ]
+  },
+  "errdefer": {
+    "prefix": "edef",
+    "description": "errdefer",
+    "body": [
+      "errdefer ${1:allocator.free(x)};"
+    ]
+  },
+  "switch": {
+    "prefix": "sw",
+    "description": "switch",
+    "body": [
+      "switch (${1:value}) {",
+      "\t${2:else} => $0,",
+      "}"
+    ]
+  },
+  "gpa": {
+    "prefix": "gpa",
+    "description": "GeneralPurposeAllocator",
+    "body": [
+      "var gpa: std.heap.GeneralPurposeAllocator(.{}) = .init;",
+      "defer _ = gpa.deinit();",
+      "const allocator = gpa.allocator();",
+      "$0"
+    ]
+  },
+  "print": {
+    "prefix": "pr",
+    "description": "std.debug.print",
+    "body": [
+      "std.debug.print(\"{}\\n\", .{${1:value}});"
+    ]
+  },
+  "import": {
+    "prefix": "imp",
+    "description": "@import",
+    "body": [
+      "const ${1:std} = @import(\"${2:$1}\");"
+    ]
+  }
+}

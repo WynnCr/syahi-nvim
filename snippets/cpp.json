@@ -1,0 +1,197 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "int main with args",
+    "body": [
+      "int main(int argc, char** argv) {",
+      "\t$0",
+      "\treturn 0;",
+      "}"
+    ]
+  },
+  "pragma once": {
+    "prefix": "once",
+    "description": "#pragma once",
+    "body": [
+      "#pragma once",
+      "$0"
+    ]
+  },
+  "namespace": {
+    "prefix": "ns",
+    "description": "namespace",
+    "body": [
+      "namespace ${1:name} {",
+      "",
+      "$0",
+      "",
+      "} // namespace $1"
+    ]
+  },
+  "class": {
+    "prefix": "class",
+    "description": "class with special members",
+    "body": [
+      "class ${1:Name} {",
+      "public:",
+      "\t$1() = default;",
+      "\t~$1() = default;",
+      "\t$1(const $1&) = delete;",
+      "\t$1& operator=(const $1&) = delete;",
+      "\t$1($1&&) noexcept = default;",
+      "\t$1& operator=($1&&) noexcept = default;",
+      "",
+      "\t$0",
+      "",
+      "private:",
+      "};"
+    ]
+  },
+  "struct": {
+    "prefix": "struct",
+    "description": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "enum class": {
+    "prefix": "enumc",
+    "description": "enum class",
+    "body": [
+      "enum class ${1:Name} {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "for range": {
+    "prefix": "forr",
+    "description": "range-based for",
+    "body": [
+      "for (${1:const auto&} ${2:x} : ${3:container}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "for index": {
+    "prefix": "fori",
+    "description": "indexed for",
+    "body": [
+      "for (std::size_t ${1:i} = 0; $1 < ${2:n}; ++$1) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "lambda": {
+    "prefix": "lam",
+    "description": "lambda",
+    "body": [
+      "[${1:&}](${2:auto&& x}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "template function": {
+    "prefix": "tmpl",
+    "description": "template function",
+    "body": [
+      "template <typename ${1:T}>",
+      "${2:auto} ${3:name}(${4:const T& v}) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "concept": {
+    "prefix": "concept",
+    "description": "concept",
+    "body": [
+      "template <typename ${1:T}>",
+      "concept ${2:Name} = requires($1 v) {",
+      "\t$0",
+      "};"
+    ]
+  },
+  "unique_ptr": {
+    "prefix": "mku",
+    "description": "make_unique",
+    "body": [
+      "auto ${1:p} = std::make_unique<${2:T}>($0);"
+    ]
+  },
+  "shared_ptr": {
+    "prefix": "mks",
+    "description": "make_shared",
+    "body": [
+      "auto ${1:p} = std::make_shared<${2:T}>($0);"
+    ]
+  },
+  "try catch": {
+    "prefix": "try",
+    "description": "try / catch",
+    "body": [
+      "try {",
+      "\t$0",
+      "} catch (const ${1:std::exception}& ${2:e}) {",
+      "\t",
+      "}"
+    ]
+  },
+  "switch": {
+    "prefix": "sw",
+    "description": "switch",
+    "body": [
+      "switch (${1:value}) {",
+      "case ${2:x}:",
+      "\t$0",
+      "\tbreak;",
+      "default:",
+      "\tbreak;",
+      "}"
+    ]
+  },
+  "include": {
+    "prefix": "inc",
+    "description": "#include <>",
+    "body": [
+      "#include <${1:vector}>"
+    ]
+  },
+  "include local": {
+    "prefix": "incl",
+    "description": "#include \"\"",
+    "body": [
+      "#include \"${1:header}.hpp\""
+    ]
+  },
+  "optional check": {
+    "prefix": "ifo",
+    "description": "if optional",
+    "body": [
+      "if (auto ${1:v} = ${2:expr}; $1) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "span": {
+    "prefix": "span",
+    "description": "std::span parameter",
+    "body": [
+      "std::span<const ${1:T}> ${2:items}"
+    ]
+  },
+  "print": {
+    "prefix": "pr",
+    "description": "std::println",
+    "body": [
+      "std::println(\"{}\", ${1:value});"
+    ]
+  },
+  "cerr": {
+    "prefix": "cerr",
+    "description": "std::cerr",
+    "body": [
+      "std::cerr << ${1:\"msg\"} << '\\n';"
+    ]
+  }
+}

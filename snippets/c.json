@@ -1,0 +1,66 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "int main with args",
+    "body": [
+      "int main(int argc, char** argv) {",
+      "\t$0",
+      "\treturn 0;",
+      "}"
+    ]
+  },
+  "include guard": {
+    "prefix": "guard",
+    "description": "header guard",
+    "body": [
+      "#ifndef ${1:HEADER_H}",
+      "#define $1",
+      "",
+      "$0",
+      "",
+      "#endif /* $1 */"
+    ]
+  },
+  "typedef struct": {
+    "prefix": "tds",
+    "description": "typedef struct",
+    "body": [
+      "typedef struct {",
+      "\t$0",
+      "} ${1:Name};"
+    ]
+  },
+  "for": {
+    "prefix": "fori",
+    "description": "indexed for",
+    "body": [
+      "for (size_t ${1:i} = 0; $1 < ${2:n}; $1++) {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "printf": {
+    "prefix": "pf",
+    "description": "printf",
+    "body": [
+      "printf(\"${1:%s}\\n\", ${2:value});"
+    ]
+  },
+  "include": {
+    "prefix": "inc",
+    "description": "#include <>",
+    "body": [
+      "#include <${1:stdio.h}>"
+    ]
+  },
+  "malloc": {
+    "prefix": "mal",
+    "description": "malloc with check",
+    "body": [
+      "${1:T}* ${2:p} = malloc(${3:n} * sizeof(*$2));",
+      "if (!$2) {",
+      "\t$0",
+      "}"
+    ]
+  }
+}

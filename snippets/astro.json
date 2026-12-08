@@ -1,0 +1,101 @@
+{
+  "frontmatter": {
+    "prefix": "fm",
+    "description": "Frontmatter fence",
+    "body": [
+      "---",
+      "$0",
+      "---"
+    ]
+  },
+  "props": {
+    "prefix": "props",
+    "description": "Props interface",
+    "body": [
+      "interface Props {",
+      "\t${1:title}: ${2:string};",
+      "}",
+      "",
+      "const { $1 } = Astro.props;"
+    ]
+  },
+  "component": {
+    "prefix": "comp",
+    "description": "Component skeleton",
+    "body": [
+      "---",
+      "interface Props {",
+      "\t$1",
+      "}",
+      "",
+      "const { $2 } = Astro.props;",
+      "---",
+      "",
+      "$0"
+    ]
+  },
+  "import": {
+    "prefix": "imp",
+    "description": "Import a component",
+    "body": [
+      "import ${1:Name} from '@components/${2:Name}.astro';"
+    ]
+  },
+  "slot": {
+    "prefix": "slot",
+    "description": "Slot",
+    "body": [
+      "<slot name=\"${1:name}\" />"
+    ]
+  },
+  "style": {
+    "prefix": "style",
+    "description": "Scoped style",
+    "body": [
+      "<style>",
+      "\t$0",
+      "</style>"
+    ]
+  },
+  "client script": {
+    "prefix": "script",
+    "description": "Client script",
+    "body": [
+      "<script>",
+      "\t$0",
+      "</script>"
+    ]
+  },
+  "map": {
+    "prefix": "map",
+    "description": "Render a list",
+    "body": [
+      "{${1:items}.map((${2:item}) => (",
+      "\t$0",
+      "))}"
+    ]
+  },
+  "if": {
+    "prefix": "if",
+    "description": "Conditional",
+    "body": [
+      "{${1:cond} && ($0)}"
+    ]
+  },
+  "glob": {
+    "prefix": "glob",
+    "description": "import.meta.glob",
+    "body": [
+      "const ${1:modules} = import.meta.glob('${2:./*.md}', { eager: true });"
+    ]
+  },
+  "collection": {
+    "prefix": "coll",
+    "description": "Query a content collection",
+    "body": [
+      "import { getCollection } from 'astro:content';",
+      "",
+      "const ${1:entries} = await getCollection('${2:docs}');"
+    ]
+  }
+}

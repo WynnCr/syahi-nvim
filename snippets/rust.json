@@ -1,0 +1,164 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "fn main",
+    "body": [
+      "fn main() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "main result": {
+    "prefix": "mainr",
+    "description": "fn main -> Result",
+    "body": [
+      "fn main() -> Result<(), Box<dyn std::error::Error>> {",
+      "\t$0",
+      "\tOk(())",
+      "}"
+    ]
+  },
+  "fn": {
+    "prefix": "fn",
+    "description": "function",
+    "body": [
+      "fn ${1:name}(${2}) ${3}{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "pub fn": {
+    "prefix": "pfn",
+    "description": "pub function",
+    "body": [
+      "pub fn ${1:name}(${2}) ${3}{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "struct": {
+    "prefix": "st",
+    "description": "struct with derive",
+    "body": [
+      "#[derive(Debug, Clone)]",
+      "pub struct ${1:Name} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "enum": {
+    "prefix": "en",
+    "description": "enum with derive",
+    "body": [
+      "#[derive(Debug, Clone, PartialEq)]",
+      "pub enum ${1:Name} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "impl": {
+    "prefix": "impl",
+    "description": "impl block",
+    "body": [
+      "impl ${1:Type} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "impl trait": {
+    "prefix": "implt",
+    "description": "impl Trait for",
+    "body": [
+      "impl ${1:Trait} for ${2:Type} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "test": {
+    "prefix": "test",
+    "description": "unit test",
+    "body": [
+      "#[test]",
+      "fn ${1:name}() {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "test module": {
+    "prefix": "tmod",
+    "description": "test module",
+    "body": [
+      "#[cfg(test)]",
+      "mod tests {",
+      "\tuse super::*;",
+      "",
+      "\t#[test]",
+      "\tfn ${1:name}() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  },
+  "match": {
+    "prefix": "mat",
+    "description": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:pat} => $0,",
+      "\t_ => {}",
+      "}"
+    ]
+  },
+  "if let": {
+    "prefix": "iflet",
+    "description": "if let",
+    "body": [
+      "if let ${1:Some(x)} = ${2:value} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "let else": {
+    "prefix": "lete",
+    "description": "let else",
+    "body": [
+      "let ${1:Some(x)} = ${2:value} else {",
+      "\t${3:return;}",
+      "};"
+    ]
+  },
+  "for": {
+    "prefix": "for",
+    "description": "for loop",
+    "body": [
+      "for ${1:item} in ${2:iter} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "derive": {
+    "prefix": "der",
+    "description": "derive",
+    "body": [
+      "#[derive(${1:Debug, Clone})]"
+    ]
+  },
+  "error enum": {
+    "prefix": "err",
+    "description": "thiserror enum",
+    "body": [
+      "#[derive(Debug, thiserror::Error)]",
+      "pub enum ${1:Error} {",
+      "\t#[error(\"${2:message}\")]",
+      "\t${3:Variant},",
+      "}"
+    ]
+  },
+  "println": {
+    "prefix": "pl",
+    "description": "println!",
+    "body": [
+      "println!(\"{}\", ${1:value});"
+    ]
+  }
+}

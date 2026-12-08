@@ -1,0 +1,196 @@
+{
+  "docs front matter": {
+    "prefix": "fm",
+    "description": "Front matter of a docs page",
+    "body": [
+      "---",
+      "title: ${1:Title}",
+      "lastUpdated: ${2:2026-01-01T00:00:00Z}",
+      "description: ${3:One line summary}",
+      "license: \"CC-BY-SA-4.0\"",
+      "copyright: \"Copyright © ${4:2026} aerynOS Developers\"",
+      "---",
+      "$0"
+    ]
+  },
+  "blog front matter": {
+    "prefix": "fmb",
+    "description": "Front matter of a blog post",
+    "body": [
+      "---",
+      "title: \"${1:Title}\"",
+      "date: ${2:2026-01-01T00:00:00+00:00}",
+      "authors: [${3:name}]",
+      "tags: [${4:news}]",
+      "license: \"CC-BY-ND-4.0\"",
+      "copyright: \"Copyright © ${5:2026} aerynOS Developers\"",
+      "---",
+      "$0"
+    ]
+  },
+  "note": {
+    "prefix": "note",
+    "description": "Starlight note",
+    "body": [
+      ":::note",
+      "$0",
+      ":::"
+    ]
+  },
+  "tip": {
+    "prefix": "tip",
+    "description": "Starlight tip",
+    "body": [
+      ":::tip",
+      "$0",
+      ":::"
+    ]
+  },
+  "caution": {
+    "prefix": "caution",
+    "description": "Starlight caution",
+    "body": [
+      ":::caution",
+      "$0",
+      ":::"
+    ]
+  },
+  "danger": {
+    "prefix": "danger",
+    "description": "Starlight danger",
+    "body": [
+      ":::danger",
+      "$0",
+      ":::"
+    ]
+  },
+  "titled aside": {
+    "prefix": "asidet",
+    "description": "Aside with a title",
+    "body": [
+      ":::${1|note,tip,caution,danger|}[${2:Title}]",
+      "$0",
+      ":::"
+    ]
+  },
+  "mermaid": {
+    "prefix": "mermaid",
+    "description": "Mermaid diagram",
+    "body": [
+      "```mermaid",
+      "${1:flowchart TD}",
+      "  $0",
+      "```"
+    ]
+  },
+  "code block": {
+    "prefix": "code",
+    "description": "Fenced code block",
+    "body": [
+      "```${1:sh}",
+      "$0",
+      "```"
+    ]
+  },
+  "code block titled": {
+    "prefix": "codet",
+    "description": "Code block with a title",
+    "body": [
+      "```${1:sh} title=\"${2:file}\"",
+      "$0",
+      "```"
+    ]
+  },
+  "kbd": {
+    "prefix": "kbd",
+    "description": "Keyboard key",
+    "body": [
+      "<kbd>${1:Ctrl}</kbd>"
+    ]
+  },
+  "link": {
+    "prefix": "ln",
+    "description": "Link",
+    "body": [
+      "[${1:text}](${2:/path/})"
+    ]
+  },
+  "image": {
+    "prefix": "img",
+    "description": "Image",
+    "body": [
+      "![${1:alt}](${2:path})"
+    ]
+  },
+  "import component": {
+    "prefix": "imp",
+    "description": "Import a site component",
+    "body": [
+      "import ${1:Name} from '@components/${2:Name}.astro';"
+    ]
+  },
+  "import starlight": {
+    "prefix": "impsl",
+    "description": "Import Starlight components",
+    "body": [
+      "import { ${1:Card, CardGrid} } from '@astrojs/starlight/components';"
+    ]
+  },
+  "card": {
+    "prefix": "card",
+    "description": "Starlight card",
+    "body": [
+      "<Card title=\"${1:Title}\" icon=\"${2:star}\">",
+      "\t$0",
+      "</Card>"
+    ]
+  },
+  "card grid": {
+    "prefix": "cards",
+    "description": "Starlight card grid",
+    "body": [
+      "<CardGrid>",
+      "\t<Card title=\"${1:Title}\" icon=\"${2:star}\">",
+      "\t\t$0",
+      "\t</Card>",
+      "</CardGrid>"
+    ]
+  },
+  "link card": {
+    "prefix": "lcard",
+    "description": "Starlight link card",
+    "body": [
+      "<LinkCard title=\"${1:Title}\" description=\"${2:Description}\" href=\"${3:/path/}\" />"
+    ]
+  },
+  "aside component": {
+    "prefix": "aside",
+    "description": "Aside component",
+    "body": [
+      "<Aside type=\"${1|note,tip,caution,danger|}\" title=\"${2:Title}\">",
+      "\t$0",
+      "</Aside>"
+    ]
+  },
+  "asciinema": {
+    "prefix": "cast",
+    "description": "Asciinema recording",
+    "body": [
+      "<Asciinema id=\"${1:id}\" />"
+    ]
+  },
+  "directory list": {
+    "prefix": "dirs",
+    "description": "Directory listing of the section",
+    "body": [
+      "<DirectoryList />"
+    ]
+  },
+  "macro actions": {
+    "prefix": "macros",
+    "description": "Macro actions of a group",
+    "body": [
+      "<RenderMacroActions group=\"${1:group}\" />"
+    ]
+  }
+}

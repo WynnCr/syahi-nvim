@@ -1,0 +1,60 @@
+{
+  "node": {
+    "prefix": "node",
+    "description": "node with children",
+    "body": [
+      "${1:name} ${2:\"arg\"} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "niri window rule": {
+    "prefix": "wr",
+    "description": "niri window-rule",
+    "body": [
+      "window-rule {",
+      "\tmatch app-id=r#\"${1:^org\\\\.example\\\\.}\"#",
+      "\t$0",
+      "}"
+    ]
+  },
+  "niri bind": {
+    "prefix": "bind",
+    "description": "niri key binding",
+    "body": [
+      "${1:Mod+T} { ${2:spawn} \"${3:alacritty}\"; }"
+    ]
+  },
+  "niri spawn-at-startup": {
+    "prefix": "spawn",
+    "description": "spawn-at-startup",
+    "body": [
+      "spawn-at-startup \"${1:waybar}\""
+    ]
+  },
+  "niri output": {
+    "prefix": "out",
+    "description": "niri output",
+    "body": [
+      "output \"${1:eDP-1}\" {",
+      "\tmode \"${2:1920x1080@60}\"",
+      "\tscale ${3:1.0}",
+      "\tposition x=${4:0} y=${5:0}",
+      "}"
+    ]
+  },
+  "niri workspace": {
+    "prefix": "ws",
+    "description": "named workspace",
+    "body": [
+      "workspace \"${1:name}\""
+    ]
+  },
+  "version marker": {
+    "prefix": "ver",
+    "description": "KDL version marker",
+    "body": [
+      "/- kdl-version 2"
+    ]
+  }
+}

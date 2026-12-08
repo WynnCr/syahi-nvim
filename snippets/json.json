@@ -1,0 +1,49 @@
+{
+  "object": {
+    "prefix": "obj",
+    "description": "object",
+    "body": [
+      "{",
+      "\t\"${1:key}\": ${2:\"value\"}$0",
+      "}"
+    ]
+  },
+  "key value": {
+    "prefix": "kv",
+    "description": "key: value",
+    "body": [
+      "\"${1:key}\": ${2:\"value\"},"
+    ]
+  },
+  "schema": {
+    "prefix": "schema",
+    "description": "$schema",
+    "body": [
+      "\"\\$schema\": \"${1:https://json.schemastore.org/}\","
+    ]
+  },
+  "tsconfig": {
+    "prefix": "tsc",
+    "description": "minimal tsconfig",
+    "body": [
+      "{",
+      "\t\"compilerOptions\": {",
+      "\t\t\"target\": \"ES2022\",",
+      "\t\t\"module\": \"ESNext\",",
+      "\t\t\"strict\": true",
+      "\t}",
+      "}"
+    ]
+  },
+  "compile commands": {
+    "prefix": "cc",
+    "description": "compile_commands entry",
+    "body": [
+      "{",
+      "\t\"directory\": \"${1:/path/to/project}\",",
+      "\t\"command\": \"${2:c++ -std=c++23 -c file.cpp}\",",
+      "\t\"file\": \"${3:file.cpp}\"",
+      "}"
+    ]
+  }
+}
