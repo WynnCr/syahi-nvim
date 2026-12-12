@@ -1,4 +1,3 @@
--- Native LSP: global defaults and per-buffer behaviour. Servers come from lang packs.
 local group = vim.api.nvim_create_augroup("ak.lsp", {})
 
 vim.lsp.config("*", { root_markers = { ".git" } })

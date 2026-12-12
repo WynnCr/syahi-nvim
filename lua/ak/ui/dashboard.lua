@@ -1,10 +1,6 @@
--- Start screen: a centred menu with a selection bar and no editor chrome.
 local M = {}
 local ns = vim.api.nvim_create_namespace("ak.dashboard")
 
--- The wordmark is drawn in pixels and packed two to a cell with half blocks, so
--- it is easy to redraw: "#" is ink, "o" the red dot on the i, "~" the brush
--- stroke. Keep one kind of pixel in each pair of rows within a column.
 local large = {
   "                                    ###         ooo",
   "                                    ###         ooo",
@@ -28,16 +24,13 @@ local large = {
   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ~~  ~         ",
 }
 
--- Used when the window is too small for the large one.
 local small = {
   "▄▀▀▀▀  █   █  ▄▀▀▀▄  █   █  ▀█▀",
   " ▀▀▀▄  ▀▄ ▄▀  █▀▀▀█  █▀▀▀█   █ ",
   "▄▄▄▄▀    █    █   █  █   █  ▄█▄",
 }
 
---- Turn pixel rows into text lines plus the highlight spans of each line.
 local function render(pixels)
-  -- Ink is heaviest at the top of the letters and thins towards the baseline.
   local ink = {
     "DashArt1",
     "DashArt1",
@@ -189,7 +182,6 @@ local function centre(width, content)
   return math.max(0, math.floor((width - content) / 2))
 end
 
---- Paint the selection bar and park the (hidden) cursor on it.
 local function select_row(buf, state, index)
   state.index = (index - 1) % #actions + 1
   vim.api.nvim_buf_clear_namespace(buf, state.selection_ns, 0, -1)
@@ -216,7 +208,6 @@ local function draw(buf, state)
   local width, height = vim.api.nvim_win_get_width(win), vim.api.nvim_win_get_height(win)
   local lines, marks, rows = {}, {}, {}
 
-  -- As the window shrinks: tighten the menu, then use the small wordmark, then none.
   local art, gap = nil, false
   for _, choice in ipairs({ { "large", true }, { "large", false }, { "small", true }, { "small", false } }) do
     local mark = wordmarks[choice[1]]
@@ -279,7 +270,6 @@ local function draw(buf, state)
   add("")
   local footer = ("%d plugins"):format(#vim.pack.get(nil, { info = false }))
   local ms = vim.g.ak_startup_ms
-  -- A first launch includes plugin installs, which is not a startup time.
   if ms and ms < 1000 then
     footer = footer .. ("  ·  %.0f ms"):format(ms)
   end
@@ -311,21 +301,19 @@ local function draw(buf, state)
   select_row(buf, state, state.index)
 end
 
---- Hide the terminal cursor while the dashboard has focus.
 local saved_cursor
 local function cursor(hidden)
   if hidden and not saved_cursor then
     saved_cursor = vim.o.guicursor
     vim.o.guicursor = "a:DashCursor/DashCursor"
   elseif not hidden and saved_cursor then
-    -- Setting an empty value first makes the TUI redraw the cursor shape.
+    -- force cursor redraw
     vim.o.guicursor = "a:"
     vim.o.guicursor = saved_cursor
     saved_cursor = nil
   end
 end
 
---- True when the dashboard is the only thing on screen besides floats.
 function M.alone()
   local found = false
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
@@ -351,7 +339,6 @@ function M.open()
   vim.b[buf].miniindentscope_disable = true
   vim.b[buf].minicursorword_disable = true
 
-  -- Scoped to this buffer in this window, so files opened here are unaffected.
   for option, value in pairs({
     number = false,
     relativenumber = false,
@@ -446,7 +433,6 @@ function M.open()
 
   draw(buf, state)
   cursor(true)
-  -- Leader hints work here too (clue skips unlisted buffers by default).
   vim.schedule(function()
     if _G.MiniClue and vim.api.nvim_buf_is_valid(buf) then
       MiniClue.ensure_buf_triggers(buf)

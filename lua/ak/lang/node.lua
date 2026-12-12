@@ -1,5 +1,3 @@
--- Run, build and test tasks for projects driven by package.json (Astro, Vite, ...).
--- The package manager is taken from the lockfile, the commands from "scripts".
 local M = {}
 
 local lockfiles = {
@@ -30,7 +28,6 @@ local function scripts(root)
   return ok and type(json) == "table" and json.scripts or {}
 end
 
---- `pnpm dev`, `npm run dev`, ...
 local function invoke(manager, script)
   if manager == "pnpm" or manager == "yarn" then
     return manager .. " " .. script
@@ -42,9 +39,6 @@ local function in_root(cmd)
   return "cd {root} && " .. cmd
 end
 
---- The TypeScript library language servers load: the project's own, else the copy
---- that ships with vtsls, so servers work in folders without node_modules too.
----@return string
 function M.tsdk(root)
   local own =
     vim.fs.find("node_modules/typescript/lib", { path = root, upward = true, type = "directory" })[1]
@@ -59,15 +53,12 @@ function M.tsdk(root)
   return vim.v.shell_error == 0 and vim.fn.isdirectory(global) == 1 and global or ""
 end
 
---- before_init for servers that need `init_options.typescript.tsdk`.
 function M.before_init(_, config)
   config.init_options = config.init_options or {}
   config.init_options.typescript = config.init_options.typescript or {}
   config.init_options.typescript.tsdk = M.tsdk(config.root_dir or vim.uv.cwd())
 end
 
---- Task table for a lang pack: `run = { astro = node.tasks() }`.
---- Outside a package.json project the tasks do not exist, or `single` runs the file.
 function M.tasks(single)
   local function pick(fallback, ...)
     local names = { ... }
@@ -82,7 +73,6 @@ function M.tasks(single)
           return in_root(invoke(M.manager(root), name))
         end
       end
-      -- Astro projects always have the checker, whether or not a script wraps it.
       local astro = exists(root .. "/astro.config.mjs") or exists(root .. "/astro.config.ts")
       if names[1] == "test" and astro then
         local manager = M.manager(root)

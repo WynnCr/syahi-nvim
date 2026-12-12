@@ -1,7 +1,5 @@
 require("snacks").setup({
   bigfile = { enabled = true },
-  -- C++ is excluded so its first paint does not wait for the query compile
-  -- (ak.plugins.treesitter switches it on just afterwards).
   quickfile = { enabled = true, exclude = { "latex", "cpp" } },
   input = { enabled = true },
   words = { enabled = true, debounce = 150 },

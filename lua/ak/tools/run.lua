@@ -1,7 +1,6 @@
--- <leader>r : run, build or test the current file/project using its lang pack.
 local M = {}
 local last, term
-vim.g.debug_build = true -- build before <leader>dc starts a session
+vim.g.debug_build = true
 
 function M.context(file)
   file = file or vim.api.nvim_buf_get_name(0)
@@ -21,7 +20,6 @@ function M.context(file)
   return { file = file, dir = vim.fs.dirname(file), root = root, root_raw = root, out = out }
 end
 
---- Replace {file}, {dir}, {root}, {out} with shell-escaped values.
 function M.expand(template, ctx)
   return (
     template:gsub("{(%w+)}", function(key)
@@ -50,12 +48,8 @@ local function open(cmd, cwd, env)
   })
 end
 
---- Work out what a task would run. Returns nil and a reason when there is none.
----@return table|nil spec { cmd, cwd, env, own }
----@return string? reason
 function M.resolve(kind)
   local project, root, blocked = require("ak.tools.project").load()
-  -- Never fall back silently when a project file exists but wasn't accepted.
   if blocked then
     return nil, "Task not run: .syahi.lua has an error, or is untrusted (open it, then :trust)"
   end
@@ -77,7 +71,6 @@ function M.resolve(kind)
   end
   return {
     cmd = M.expand(task, ctx),
-    -- A project's own task starts in the project folder, a language task beside the file.
     cwd = own and root or ctx.dir,
     env = project and project.env or nil,
     own = own ~= nil,
@@ -104,8 +97,6 @@ function M.run(kind)
   open(unpack(last, 1, 3))
 end
 
---- Run a command in the background. On success call `on_ok`; on failure show the
---- same command in the run terminal so the compiler output is readable.
 function M.exec(label, cmd, cwd, env, on_ok)
   vim.notify(label .. "…")
   vim.system({ "sh", "-c", cmd }, { cwd = cwd, env = env, text = true }, function(res)
@@ -126,9 +117,6 @@ end
 
 local build_markers = { "Cargo.toml", "CMakeLists.txt", "Makefile", "build.zig", "meson.build" }
 
---- Build the project before debugging it, if there is something to build:
---- the project's own `build`, or the language's when the folder has a build file.
---- Calls `go` right away when there is nothing to do.
 function M.build_then(go)
   if not vim.g.debug_build or vim.api.nvim_buf_get_name(0) == "" then
     return go()

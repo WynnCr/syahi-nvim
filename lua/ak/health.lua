@@ -1,4 +1,3 @@
--- :checkhealth ak
 local M = {}
 
 function M.check()

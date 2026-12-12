@@ -1,4 +1,3 @@
--- External tools: use what is on PATH, fetch the rest with Mason.
 local M = {}
 local pack = require("ak.pack")
 
@@ -15,9 +14,7 @@ end
 
 local probed = {}
 
---- Where a binary can be run from, or nil. rustup leaves a shim on PATH for
---- components that are not installed, so that one is probed and Mason's copy
---- is used instead when the shim is broken.
+-- rustup leaves broken shims for missing components
 function M.resolve(bin)
   local path = vim.fn.exepath(bin)
   if path == "" then
@@ -42,8 +39,8 @@ end
 function M.mason()
   pack.load("mason.nvim", function()
     require("mason").setup({
-      PATH = "skip", -- already appended in init.lua
-      registries = vim.g.mason_registries, -- optional: pin a registry version
+      PATH = "skip",
+      registries = vim.g.mason_registries,
       ui = {
         border = "rounded",
         icons = { package_installed = "●", package_pending = "◐", package_uninstalled = "○" },
@@ -102,7 +99,6 @@ local function flush()
   end
 end
 
---- Make sure every tool exists; `done` runs after each successful install.
 function M.ensure(tools, done)
   local added = false
   for _, tool in ipairs(tools) do
@@ -134,7 +130,6 @@ function M.ensure(tools, done)
   registry.refresh(vim.schedule_wrap(function(ok)
     refreshing = false
     if ok == false then
-      -- Offline or rate limited. Say so once and try again on the next request.
       local names = vim.tbl_keys(queue)
       table.sort(names)
       queue = {}
@@ -150,7 +145,6 @@ function M.ensure(tools, done)
   end))
 end
 
---- Allow retrying tools that failed earlier in this session.
 function M.reset()
   failed = {}
 end

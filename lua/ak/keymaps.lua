@@ -19,7 +19,6 @@ map("x", "p", "P", "Paste without yanking selection")
 map("n", "<C-d>", "<C-d>zz", "Half page down")
 map("n", "<C-u>", "<C-u>zz", "Half page up")
 
--- windows
 for _, k in ipairs({ "h", "j", "k", "l" }) do
   map("n", "<C-" .. k .. ">", "<C-w>" .. k, "Window " .. k)
 end
@@ -30,7 +29,6 @@ map("n", "<C-Right>", "<cmd>vertical resize +4<cr>", "Wider")
 map("n", "<leader>|", "<cmd>vsplit<cr>", "Split right")
 map("n", "<leader>-", "<cmd>split<cr>", "Split below")
 
--- buffers
 map("n", "<S-h>", "<cmd>bprevious<cr>", "Previous buffer")
 map("n", "<S-l>", "<cmd>bnext<cr>", "Next buffer")
 map("n", "<leader>bd", function()
@@ -42,7 +40,6 @@ end, "Delete other buffers")
 map("n", "<leader>q", "<cmd>confirm qall<cr>", "Quit")
 map("n", "<leader>w", "<cmd>update<cr>", "Save")
 
--- find / search
 map("n", "<leader><space>", pick("smart"), "Smart find")
 map("n", "<leader>/", pick("grep"), "Grep")
 map("n", "<leader>,", pick("buffers"), "Buffers")
@@ -62,7 +59,6 @@ map("n", "<leader>sq", pick("qflist"), "Quickfix")
 map("n", "<leader>sr", pick("resume"), "Resume last search")
 map("n", "<leader>:", pick("command_history"), "Command history")
 
--- files, jump, terminal
 map("n", "<leader>e", function()
   Snacks.explorer()
 end, "Explorer")
@@ -71,7 +67,6 @@ map("n", "-", function()
   require("mini.files").open(vim.uv.fs_stat(file) and file or vim.uv.cwd())
 end, "Edit directory")
 map({ "n", "x", "o" }, "<CR>", function()
-  -- Keep <CR> native in quickfix, command-line window and similar buffers.
   if vim.bo.buftype ~= "" then
     return vim.api.nvim_feedkeys(vim.keycode("<CR>"), "n", false)
   end
@@ -85,14 +80,12 @@ map({ "n", "t" }, "<C-_>", function()
 end, "Terminal")
 map("t", "<Esc><Esc>", "<C-\\><C-n>", "Leave terminal mode")
 
--- git
 map("n", "<leader>gg", function()
   Snacks.lazygit()
 end, "Lazygit")
 map("n", "<leader>gl", pick("git_log"), "Log")
 map("n", "<leader>gt", pick("git_status"), "Status")
 
--- language
 map({ "n", "x" }, "<leader>lf", function()
   require("ak.plugins.format").format()
 end, "Format")
@@ -100,7 +93,6 @@ map("n", "<leader>li", "<cmd>LangInfo<cr>", "Language status")
 map("n", "<leader>lA", ":LangAdd ", "Add language", { silent = false })
 map("n", "<leader>lr", "<cmd>lsp restart<cr>", "Restart language server")
 
--- toggles
 local theme = require("ak.ui.theme")
 map("n", "<leader>ub", theme.toggle_background, "Dark / light")
 map("n", "<leader>ut", theme.toggle_transparency, "Transparency")

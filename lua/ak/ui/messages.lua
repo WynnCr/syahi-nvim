@@ -1,4 +1,3 @@
--- ui2: Neovim 0.12's redesigned cmdline and message layer.
 local ok, ui2 = pcall(require, "vim._core.ui2")
 if not ok then
   return
@@ -12,7 +11,7 @@ local function enable()
   ui2.enable({
     enable = true,
     msg = {
-      targets = "msg", -- floating, auto-dismissing messages (cmdheight=0)
+      targets = "msg",
       cmd = { height = 0.5 },
       dialog = { height = 0.5 },
       msg = { height = 0.35, timeout = 3500 },
@@ -21,9 +20,6 @@ local function enable()
   })
 end
 
--- Parsers that Neovim itself relies on: ui2 highlights the cmdline with "vim",
--- and the help, Lua, Markdown and query ftplugins start tree-sitter directly.
--- Official builds bundle them; some distribution packages do not.
 local core = { "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline" }
 
 local function missing()
@@ -40,7 +36,6 @@ local absent = missing()
 if ready() then
   enable()
 else
-  -- Classic cmdline until the parser exists, without blocking hit-enter prompts.
   vim.o.cmdheight = 1
   vim.o.messagesopt = "wait:500,history:500"
 end
@@ -53,7 +48,6 @@ if #absent > 0 then
       if ready() then
         return
       end
-      -- Switch ui2 on as soon as the parser lands (checks for five minutes).
       local timer, tries = assert(vim.uv.new_timer()), 0
       timer:start(
         500,
@@ -66,7 +60,6 @@ if #absent > 0 then
           local ok_ready = ready()
           if ok_ready or tries >= 600 then
             timer:close()
-            -- Don't swap the message UI while a command is being typed.
             if ok_ready then
               if vim.fn.mode() == "c" then
                 vim.api.nvim_create_autocmd(

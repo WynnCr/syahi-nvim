@@ -7,8 +7,6 @@ end
 return {
   filetypes = { "rust" },
   parsers = { "rust", "ron" },
-  -- `rustup component add rust-analyzer rustfmt clippy` is preferred;
-  -- Mason supplies rust-analyzer only if none works.
   tools = { "rust-analyzer", "codelldb", { "rustfmt", mason = false } },
   servers = {
     rust_analyzer = {

@@ -9,7 +9,7 @@ local function setup()
   pack.load({ "blink.cmp", "friendly-snippets" }, function()
     require("blink.cmp").setup({
       keymap = {
-        preset = "default", -- <C-y> accept · <C-n>/<C-p> move · <C-Space> open
+        preset = "default",
         ["<CR>"] = { "accept", "fallback" },
         ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
         ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
@@ -18,7 +18,6 @@ local function setup()
       },
       appearance = { nerd_font_variant = "mono" },
       completion = {
-        -- Don't pop the menu up while jumping between snippet fields.
         trigger = { show_in_snippet = false },
         list = { selection = { preselect = false, auto_insert = true } },
         accept = { auto_brackets = { enabled = true } },
@@ -45,13 +44,10 @@ local function setup()
       },
       signature = { enabled = true, window = { border = "rounded" } },
       sources = {
-        -- Words from the buffer are only offered when the language server has
-        -- nothing to say (or there is none): see `fallbacks` below.
         default = { "lsp", "path", "rootpath", "snippets" },
         providers = {
           lsp = { fallbacks = { "buffer" } },
           buffer = { min_keyword_length = 3, score_offset = -5 },
-          -- Relative to the file: ./x, ../x, ~/x, $HOME/x and absolute paths.
           path = {
             score_offset = 20,
             opts = {
@@ -62,17 +58,13 @@ local function setup()
               trailing_slash = false,
             },
           },
-          -- Relative to the project, as written in CMake, Cargo.toml, niri's KDL:
-          -- `src/`, `assets/img/`. See ak/plugins/rootpath.lua.
           rootpath = {
             name = "Root",
             module = "ak.plugins.rootpath",
             score_offset = 10,
           },
-          -- After `.` or `->` only members make sense.
           snippets = {
             score_offset = -1,
-            -- A personal snippet hides a bundled one with the same trigger.
             transform_items = function(_, items)
               local seen, out = {}, {}
               for _, item in ipairs(items) do
@@ -105,13 +97,9 @@ local function setup()
 end
 
 pack.on({ "InsertEnter", "CmdlineEnter" }, setup)
--- Load shortly after startup so LSP capabilities are ready for the first file.
 pack.on("UIEnter", vim.schedule_wrap(setup))
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, { once = true, callback = setup })
 
--- :Snippet edits the personal snippets of the current filetype (VSCode JSON
--- format, snippets/<filetype>.json). Edits to a file apply as soon as you save;
--- a brand-new file needs a restart.
 vim.api.nvim_create_user_command("Snippet", function(opts)
   local ft = opts.args ~= "" and opts.args or vim.bo.filetype
   if ft == "" then

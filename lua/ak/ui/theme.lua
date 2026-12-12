@@ -1,5 +1,3 @@
--- "syahi": an ink colourscheme written for this config.
--- Dark = syahi (ink at night), light = kagaz (paper). Follows 'background'.
 local M = {}
 
 M.palettes = {
@@ -237,7 +235,7 @@ function M.apply()
     ["@lsp.type.property"] = { link = "@property" },
     ["@lsp.type.macro"] = { link = "Macro" },
     ["@lsp.type.enumMember"] = { link = "Constant" },
-    ["@lsp.type.variable"] = {}, -- keep treesitter's colour
+    ["@lsp.type.variable"] = {}, -- use treesitter
     ["@lsp.type.comment"] = {},
     ["@lsp.mod.deprecated"] = { strikethrough = true },
     LspReferenceText = { bg = c.overlay },

@@ -1,4 +1,3 @@
--- One session per working directory, saved on exit. `:Projects` lists them all.
 local M = {}
 local dir = vim.fn.stdpath("state") .. "/sessions/"
 local index_file = dir .. "index.json"
@@ -33,7 +32,6 @@ function M.save()
   end
   vim.fn.mkdir(dir, "p")
   vim.cmd("silent! mksession! " .. vim.fn.fnameescape(path()))
-  -- The file name cannot be decoded reliably, so remember the real folder.
   local index = read_index()
   index[vim.fn.getcwd()] = os.time()
   pcall(vim.fn.writefile, { vim.json.encode(index) }, index_file)
@@ -56,8 +54,6 @@ local function ago(time)
   return math.floor(secs / 86400) .. "d ago"
 end
 
---- Saved sessions, newest first. Only folders that still exist are listed.
----@return { cwd: string, time: integer }[]
 function M.list()
   local index = read_index()
   local found = {}
@@ -72,7 +68,6 @@ function M.list()
   return found
 end
 
---- Pick a project: go to its folder and restore its session.
 function M.pick()
   local sessions = M.list()
   if #sessions == 0 then
@@ -97,7 +92,6 @@ function M.setup()
   vim.api.nvim_create_autocmd("VimLeavePre", {
     group = vim.api.nvim_create_augroup("ak.session", {}),
     callback = function()
-      -- `nvim somefile` should not overwrite the project session.
       if vim.fn.argc() == 0 then
         M.save()
       end

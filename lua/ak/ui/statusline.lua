@@ -1,4 +1,3 @@
--- Hand-written statusline: no plugin, cheap to redraw.
 local M = {}
 
 local modes = {
@@ -71,7 +70,6 @@ end
 function M.render()
   local win = vim.g.statusline_winid or vim.api.nvim_get_current_win()
   local buf = vim.api.nvim_win_get_buf(win)
-  -- Nothing to report on the start screen.
   if require("ak.ui.dashboard").alone() then
     return "%#Normal#"
   end

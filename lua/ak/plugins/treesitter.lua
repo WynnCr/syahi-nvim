@@ -1,5 +1,3 @@
--- Highlighting, folds and indent come on automatically for ANY language that
--- has a parser. Missing parsers are installed the first time a file is opened.
 local M = {}
 local ts = require("nvim-treesitter")
 
@@ -30,7 +28,6 @@ local function enable(buf, lang)
     return false
   end
   for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-    -- A language server may already have supplied better folds.
     if not vim.wo[win][0].foldexpr:find("vim.lsp", 1, true) then
       vim.wo[win][0].foldmethod = "expr"
       vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -42,7 +39,6 @@ local function enable(buf, lang)
   return true
 end
 
---- Install parsers (async). Waits for the tree-sitter CLI if Mason is fetching it.
 function M.install(langs, done)
   local todo = vim.tbl_filter(function(l)
     return is_available(l) and not pending[l] and not vim.list_contains(ts.get_installed("parsers"), l)
@@ -71,12 +67,9 @@ function M.install(langs, done)
   end))
 end
 
--- Languages whose highlight queries take long enough to compile (once per
--- session) that it is worth putting the text on screen first.
 local slow = { cpp = true }
 local warm = {}
 
---- Show the file with Vim's regex syntax, then switch to tree-sitter.
 local function enable_after_paint(buf, lang)
   local function later()
     vim.defer_fn(function()

@@ -1,6 +1,5 @@
 local o, opt = vim.o, vim.opt
 
--- Appearance
 o.termguicolors = true
 o.number = true
 o.relativenumber = true
@@ -32,7 +31,6 @@ opt.fillchars = {
   msgsep = "─",
 }
 
--- Editing
 o.expandtab = true
 o.shiftwidth = 4
 o.tabstop = 4
@@ -48,9 +46,8 @@ o.swapfile = false
 o.jumpoptions = "view,stack"
 vim.schedule(function()
   o.clipboard = "unnamedplus"
-end) -- needs wl-clipboard
+end)
 
--- Search
 o.ignorecase = true
 o.smartcase = true
 o.inccommand = "split"
@@ -59,17 +56,14 @@ if vim.fn.executable("rg") == 1 then
   o.grepformat = "%f:%l:%c:%m"
 end
 
--- Windows
 o.splitright = true
 o.splitbelow = true
 o.splitkeep = "screen"
 
--- Timing
 o.updatetime = 250
 o.timeoutlen = 400
 o.ttimeoutlen = 10
 
--- Folding (treesitter / LSP supply the expression per buffer)
 o.foldlevel = 99
 o.foldlevelstart = 99
 o.foldtext = ""

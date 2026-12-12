@@ -1,10 +1,7 @@
--- Formatting (conform) and linting (nvim-lint). Both are filled by lang packs.
 local M = {}
 local pack = require("ak.pack")
 
 M.formatters_by_ft, M.linters_by_ft = {}, {}
--- Formatters that impose a style only run in projects that configure them, so
--- opening someone else's repository never rewrites files. Packs add their own.
 M.formatters = {
   prettier = { require_cwd = true },
   yamlfmt = {
@@ -37,7 +34,6 @@ local function conform()
   return require("conform")
 end
 
---- The configured conform module (loads and sets it up on first use).
 function M.conform()
   return conform()
 end
@@ -46,7 +42,6 @@ function M.format()
   conform().format({ async = true, timeout_ms = 3000 })
 end
 
---- Re-apply tables after a language pack is added at runtime.
 function M.refresh()
   if package.loaded.conform then
     local c = require("conform")
@@ -64,7 +59,6 @@ function M.refresh()
   end
 end
 
---- Undo what a language pack registered (for :LangRemove and live reloads).
 function M.forget(spec)
   local c = package.loaded.conform and require("conform")
   local l = package.loaded.lint and require("lint")
@@ -88,7 +82,6 @@ function M.forget(spec)
   end
 end
 
--- The BufWritePre autocmd is created by conform, so load it before the first write.
 pack.on({ "BufReadPre", "BufNewFile" }, conform)
 
 local function lint()

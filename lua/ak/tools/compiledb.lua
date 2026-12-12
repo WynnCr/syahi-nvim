@@ -1,13 +1,9 @@
--- :CompileDb gives clangd the real compiler flags of a project.
--- clangd finds compile_commands.json in the project root or its build/ folder
--- (and compile_flags.txt beside the sources), so there is nothing to link.
 local M = {}
 
 local function exists(path)
   return vim.uv.fs_stat(path) ~= nil
 end
 
---- Folder holding the project's build description, or nil.
 local function project_root(from)
   return vim.fs.root(
     from,
@@ -15,7 +11,6 @@ local function project_root(from)
   )
 end
 
---- Where clangd would find flags for this file today.
 function M.find(from)
   for dir in vim.fs.parents(from) do
     for _, rel in ipairs({ "compile_commands.json", "build/compile_commands.json", "compile_flags.txt" }) do
@@ -32,7 +27,6 @@ local function restart_clangd()
   end
 end
 
---- compile_flags.txt for projects with no generator: good enough for clangd.
 local function write_flags(root, ft)
   local flags = { ft == "c" and "-std=c23" or "-std=c++23", "-Wall", "-Wextra" }
   for _, inc in ipairs({ "include", "src", "inc", "lib" }) do
@@ -69,7 +63,6 @@ function M.generate()
     local setup = exists(root .. "/build/meson-private") and "meson setup --reconfigure build"
       or "meson setup build"
     run.exec("Meson setup", setup, root, nil, function()
-      -- meson writes the database into build/, where clangd looks.
       done()
     end)
   elseif exists(root .. "/Makefile") then
@@ -95,7 +88,6 @@ function M.setup()
   )
   vim.keymap.set("n", "<leader>lb", M.generate, { desc = "Compile database" })
 
-  -- One hint per project when clangd has no flags to work with.
   local hinted = {}
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("ak.compiledb", {}),

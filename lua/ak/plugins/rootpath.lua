@@ -1,6 +1,3 @@
--- blink.cmp source: paths written relative to the project root, with no leading
--- `./` (`src/`, `assets/img/`). That is how CMake, Cargo.toml, niri's KDL and
--- most project files spell them. `./`, `../`, `~/` and `/` belong to the path source.
 local M = {}
 
 local Folder, File = 19, 17
@@ -22,7 +19,6 @@ function M:get_completions(ctx, callback)
   local empty = { items = {}, is_incomplete_forward = false, is_incomplete_backward = false }
   local col = ctx.cursor[2]
   local before = ctx.line:sub(1, col)
-  -- The path token under the cursor: no spaces or quotes, at least one slash.
   local token = before:match("[^%s\"'`=(),;<>|]+$") or ""
   local dir, partial = token:match("^(.*)/([^/]*)$")
   if not dir or dir == "" then

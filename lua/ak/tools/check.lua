@@ -1,7 +1,3 @@
--- :SyahiCheck opens a small sample file for every language pack and reports what
--- works: parser, highlighting, language server, formatter. Run it after an
--- update or on a new machine. A pack may carry `sample = "..."` (and optionally
--- `sample_ext`) so its own language is checked too.
 local M = {}
 
 local samples = {
@@ -18,15 +14,10 @@ local samples = {
 
 local WAIT_MS = 10000
 
----@class ak.CheckRow
----@field name string
----@field cells string[]
-
 local function glyph(ok)
   return ok and "●" or "○"
 end
 
---- Check one language. `done(row)` is called when finished.
 local function check(pack, ft, dir, done)
   local sample = (pack.sample and ft == pack.filetypes[1]) and { pack.sample_ext or ft, pack.sample }
     or samples[ft]
@@ -51,7 +42,6 @@ local function check(pack, ft, dir, done)
   local loaded, res = pcall(vim.treesitter.language.add, parser)
   add(loaded and res ~= false, "parser")
 
-  -- Wait for servers to attach (if the pack has any), then finish with the formatter.
   local wants_server = next(pack.servers or {}) ~= nil
   local started = vim.uv.now()
   local timer = assert(vim.uv.new_timer())
@@ -142,11 +132,9 @@ function M.run()
   require("ak.plugins.format").conform()
   vim.notify(("Checking %d languages…"):format(#packs))
 
-  -- One check per filetype, so `c` and `cpp` are both covered.
   local jobs = {}
   for _, pack in ipairs(packs) do
     for i, ft in ipairs(pack.filetypes) do
-      -- Side filetypes (gomod, jsonc, ...) only count when they have a sample.
       if i == 1 or samples[ft] then
         jobs[#jobs + 1] = { pack = pack, ft = ft }
       end

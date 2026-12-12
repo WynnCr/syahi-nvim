@@ -1,4 +1,3 @@
--- Lua, tuned for editing this config.
 return {
   filetypes = { "lua" },
   parsers = { "lua", "luadoc", "vim", "vimdoc", "query" },

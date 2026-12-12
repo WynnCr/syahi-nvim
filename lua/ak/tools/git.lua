@@ -1,19 +1,7 @@
--- Git beyond gitsigns: conflict resolution, commit editing, remote links and a
--- small :Git command. Hunks live in plugins/git.lua, pickers in keymaps.lua.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("ak.conflicts")
 
--- Conflict regions -----------------------------------------------------------
-
----@class ak.Conflict
----@field ours integer  line of <<<<<<<
----@field base? integer line of ||||||| (diff3)
----@field mid integer   line of =======
----@field theirs integer line of >>>>>>>
-
---- All conflicts in a buffer, 1-based lines.
----@return ak.Conflict[]
 function M.scan(buf)
   local found, cur = {}, nil
   for i, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
@@ -57,7 +45,6 @@ local function paint(buf)
   return #list
 end
 
---- The conflict under the cursor, if any.
 local function at_cursor(buf)
   local row = vim.api.nvim_win_get_cursor(0)[1]
   for _, c in ipairs(M.scan(buf)) do
@@ -67,7 +54,6 @@ local function at_cursor(buf)
   end
 end
 
----@param which "ours"|"theirs"|"both"|"none"|"base"
 function M.choose(which)
   local buf = vim.api.nvim_get_current_buf()
   local c = at_cursor(buf)
@@ -156,13 +142,10 @@ local function attach_conflicts(buf)
   end
 end
 
--- Commands ------------------------------------------------------------------
-
 local function root()
   return vim.fs.root(0, ".git") or vim.uv.cwd()
 end
 
---- :Git <args> runs git in the repository and shows the result.
 local function git_cmd(opts)
   local args = vim.list_extend({ "git" }, vim.split(opts.args, "%s+", { trimempty = true }))
   vim.system(args, { cwd = root(), text = true }, function(res)
@@ -180,8 +163,6 @@ local function git_cmd(opts)
   end)
 end
 
---- Full `git commit` in a floating terminal. The message is written in a nested
---- Neovim with this same config, so snippets, spelling and the 50/72 guides work.
 function M.commit(extra)
   Snacks.terminal.open("git commit " .. (extra or "-v"), {
     cwd = root(),
@@ -201,8 +182,6 @@ function M.commit(extra)
   vim.cmd.startinsert()
 end
 
---- Open the file (or selected lines) on the remote, or copy a permalink.
----@param copy boolean
 function M.remote(copy)
   Snacks.gitbrowse({
     what = "permalink",
@@ -214,7 +193,6 @@ function M.remote(copy)
   })
 end
 
---- Every file with unresolved conflicts, into the quickfix list.
 function M.conflicts_to_qf()
   vim.system({ "git", "diff", "--name-only", "--diff-filter=U" }, { cwd = root(), text = true }, function(res)
     vim.schedule(function()
@@ -256,7 +234,6 @@ function M.setup()
       vim.bo[ev.buf].textwidth = 72
       vim.wo.colorcolumn = "51,73"
       vim.wo.spell = true
-      -- Start typing straight away on a fresh message.
       if vim.api.nvim_buf_get_lines(ev.buf, 0, 1, false)[1] == "" then
         vim.cmd.startinsert()
       end

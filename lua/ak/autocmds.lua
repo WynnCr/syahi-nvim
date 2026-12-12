@@ -59,7 +59,6 @@ on("FileType", {
   end,
 })
 
--- Relative numbers only where you are navigating.
 on({ "InsertEnter", "WinLeave" }, {
   callback = function()
     if vim.wo.number then

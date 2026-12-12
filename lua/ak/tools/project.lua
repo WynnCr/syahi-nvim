@@ -1,6 +1,3 @@
--- Project-local settings: a `.syahi.lua` file in a project overrides the run,
--- build and test tasks and describes how to debug it. See docs/PROJECTS.md.
--- The file is executable Lua, so Neovim asks before trusting it (vim.secure).
 local M = {}
 
 local NAME = ".syahi.lua"
@@ -30,14 +27,11 @@ function M.find(file)
   return vim.fs.find(NAME, { upward = true, path = start, type = "file" })[1]
 end
 
---- Load the project file that applies to `file`.
----@return table? project, string? root, boolean blocked  blocked: a file exists but may not be used
 function M.load(file)
   local path = M.find(file)
   if not path then
     return nil, nil, false
   end
-  -- Returns the content only if the user has trusted this exact version.
   local source = vim.secure.read(path)
   if type(source) ~= "string" then
     return nil, nil, true
@@ -64,7 +58,6 @@ end
 local adapters =
   { c = "codelldb", cpp = "codelldb", rust = "codelldb", zig = "codelldb", go = "delve", python = "python" }
 
---- Debug configurations offered to nvim-dap for a buffer.
 function M.debug_configs(buf)
   local adapter = adapters[vim.bo[buf].filetype]
   if not adapter then
@@ -89,7 +82,6 @@ function M.debug_configs(buf)
   }
 end
 
---- Open the project file, creating it from the template first.
 function M.edit()
   local path = M.find()
   if not path then

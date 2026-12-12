@@ -30,8 +30,8 @@ pack.on(
       },
     })
     require("mini.pairs").setup({ modes = { insert = true, command = false, terminal = false } })
-    require("mini.move").setup() -- <A-h/j/k/l>
-    require("mini.splitjoin").setup() -- gS
+    require("mini.move").setup()
+    require("mini.splitjoin").setup()
 
     require("mini.jump2d").setup({
       view = { dim = true, n_steps_ahead = 1 },
@@ -98,9 +98,7 @@ pack.on(
       clues = clues,
       window = { delay = 250, config = { width = "auto" } },
     })
-    -- Buffers that already exist were created before clue was set up.
     MiniClue.ensure_all_triggers()
-    -- The start screen is unlisted, so it needs its own.
     if vim.bo.filetype == "dashboard" then
       MiniClue.ensure_buf_triggers()
     end

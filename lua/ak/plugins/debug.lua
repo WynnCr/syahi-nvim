@@ -1,8 +1,7 @@
--- nvim-dap, loaded on the first debug key. Adapters come from lang packs.
 local M = {}
 local pack = require("ak.pack")
 
-M.setups = {} ---@type table<string, fun(dap: table)>
+M.setups = {}
 local applied = {}
 
 local function apply()
@@ -28,20 +27,17 @@ local function load()
   end)
   apply()
   local dap = require("dap")
-  -- Configurations from the project's .syahi.lua join the language ones.
   dap.providers.configs["ak.project"] = function(buf)
     return require("ak.tools.project").debug_configs(buf)
   end
   return dap
 end
 
---- Shared codelldb setup for C, C++, Rust and Zig.
 function M.codelldb(dap, filetypes, program)
   dap.adapters.codelldb = {
     type = "server",
     port = "${port}",
     executable = { command = "codelldb", args = { "--port", "${port}" } },
-    -- A cold first start (right after a build) can take longer than the default 1.4 s.
     options = { max_retries = 60 },
   }
   for _, ft in ipairs(filetypes) do
@@ -85,7 +81,6 @@ key("<leader>dB", function(d)
   d.set_breakpoint(vim.fn.input("Condition: "))
 end, "Conditional breakpoint")
 key("<leader>dc", function(d)
-  -- A new session builds first, so you never debug a stale binary.
   if d.session() then
     return d.continue()
   end

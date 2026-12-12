@@ -5,7 +5,7 @@ return {
   servers = {
     yamlls = {
       before_init = function(_, config)
-        -- Mutate in place: the client already holds a reference to this table.
+        -- mutate in place
         config.settings.yaml.schemas = require("schemastore").yaml.schemas()
       end,
       settings = { yaml = { schemaStore = { enable = false, url = "" } } },

@@ -1,7 +1,6 @@
 return {
   filetypes = { "zig", "zon" },
   parsers = { "zig" },
-  -- ZLS must match your Zig version. A system zls (or one you built) is used first.
   tools = { "zls", "codelldb", { "zig", mason = false } },
   servers = {
     zls = {
@@ -18,7 +17,7 @@ return {
   formatters = { zig = { "zigfmt" }, zon = { "zigfmt" } },
   setup = function()
     vim.g.zig_fmt_autosave = 0
-  end, -- conform formats instead
+  end,
   run = {
     zig = {
       run = function(ctx)

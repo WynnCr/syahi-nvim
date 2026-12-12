@@ -1,15 +1,11 @@
--- Language engine. One file in lua/langs/ describes everything about a language:
--- parsers, servers, tools, formatters, linters, indent, run tasks and debugger.
--- See docs/LANGUAGES.md. Add one at runtime with :LangAdd <name>.
-
 local tools = require("ak.lang.tools")
 local format = require("ak.plugins.format")
 local treesitter = require("ak.plugins.treesitter")
 local debugger = require("ak.plugins.debug")
 
 local M = {}
-M.packs = {} ---@type table<string, table>
-M.by_ft = {} ---@type table<string, table>
+M.packs = {}
+M.by_ft = {}
 
 local config_dir = vim.fn.stdpath("config")
 local hinted = {}
@@ -22,12 +18,10 @@ local function server_binary(name, cfg)
   return type(cmd) == "table" and cmd[1] or nil
 end
 
---- Enable every server of a pack whose binary exists.
 local function enable_servers(pack)
   for name, cfg in pairs(pack.servers or {}) do
     local bin = server_binary(name, cfg)
     local path = bin and tools.resolve(bin)
-    -- `requires` names the toolchain a server cannot work without.
     local usable = (not bin or path) and (not cfg.requires or vim.fn.executable(cfg.requires) == 1)
     if usable and not vim.lsp.is_enabled(name) then
       local cmd = cfg.cmd or (vim.lsp.config[name] or {}).cmd
@@ -83,7 +77,6 @@ local function load_file(path)
   return pack
 end
 
--- Commands that run a single file, for languages that have an interpreter.
 local interpreters = {
   php = { "php", "php {file}" },
   ruby = { "ruby", "ruby {file}" },
@@ -112,7 +105,6 @@ local function name_of(path)
   return vim.fn.fnamemodify(path, ":t:r")
 end
 
---- Packs shipped in catalog/ but not enabled.
 local function catalog()
   local out = {}
   for _, path in ipairs(vim.fn.glob(config_dir .. "/catalog/*.lua", true, true)) do
@@ -143,7 +135,6 @@ local function apply_buffer(buf)
     return
   end
 
-  -- Per-filetype indentation etc. Applied after runtime ftplugins.
   for key, value in pairs((pack.options or {})[ft] or {}) do
     vim.bo[buf][key] = value
   end
@@ -168,9 +159,6 @@ function M.sync()
   end
 end
 
--- Switching packs on and off ---------------------------------------------------
-
---- Switch a pack off in the running editor: servers stop, tables are cleared.
 local function deactivate(name)
   local pack = M.packs[name]
   if not pack then
@@ -208,7 +196,6 @@ local function activate(name, verb)
   vim.notify(("Language '%s' %s"):format(name, verb or "is active"))
 end
 
---- Re-read lua/langs/<name>.lua after it was edited.
 local function reload(name)
   deactivate(name)
   activate(name, "reloaded")
@@ -227,8 +214,6 @@ function M.remove(name)
     ("Language '%s' removed (:LangAdd %s brings it back from the catalog, if it has one)"):format(name, name)
   )
 end
-
--- Adding languages ------------------------------------------------------------
 
 local function write_pack(name, text)
   local dir = config_dir .. "/lua/langs"
@@ -253,7 +238,6 @@ local function servers_for(ft)
   return list
 end
 
---- Build a new pack from nvim-lspconfig, the Mason registry and conform.
 local function scaffold(name)
   local registry = tools.mason()
   registry.refresh(vim.schedule_wrap(function()
@@ -278,7 +262,6 @@ local function scaffold(name)
     end
 
     local servers = servers_for(name)
-    -- Servers installable by Mason come first.
     table.sort(servers, function(a, b)
       if (by_server[a] ~= nil) ~= (by_server[b] ~= nil) then
         return by_server[a] ~= nil
@@ -287,7 +270,6 @@ local function scaffold(name)
     end)
 
     local function finish(server, formatter)
-      -- Indentation: what the buffer you ran :LangAdd from uses, else a reminder.
       local options
       if vim.bo.filetype == name then
         options = ("  options = { [%q] = { shiftwidth = %d, tabstop = %d, expandtab = %s } },"):format(
@@ -340,7 +322,7 @@ local function scaffold(name)
       vim.ui.select(choices, { prompt = prompt }, function(choice)
         if choice == nil then
           return
-        end -- cancelled
+        end
         next_step(choice ~= "(none)" and choice or nil)
       end)
     end
@@ -379,8 +361,6 @@ function M.add(name)
   end
   scaffold(name)
 end
-
--- Report ----------------------------------------------------------------------
 
 function M.info()
   local installed = {}
@@ -458,10 +438,8 @@ function M.setup()
     end
   end
 
-  -- Saving a pack applies it at once, no restart needed.
   vim.api.nvim_create_autocmd("BufWritePost", {
     group = vim.api.nvim_create_augroup("ak.lang.reload", {}),
-    -- Dotfile managers symlink the config, so compare real paths.
     pattern = "*/lua/langs/*.lua",
     callback = function(ev)
       local here = vim.uv.fs_realpath(vim.fs.dirname(ev.file))
@@ -482,7 +460,6 @@ function M.setup()
     end,
   })
 
-  -- Resolve server binaries only when a file of that language is opened.
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("ak.lang.lsp", {}),
     callback = function(ev)
@@ -492,8 +469,7 @@ function M.setup()
         local enable = vim.schedule_wrap(function()
           enable_servers(pack)
         end)
-        -- vim.lsp.enable() only attaches to already-open buffers after startup,
-        -- so a file named on the command line has to wait for VimEnter.
+        -- wait for VimEnter on CLI-opened files
         if vim.v.vim_did_enter == 1 then
           enable()
         else

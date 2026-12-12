@@ -1,23 +1,18 @@
--- Plugin management with the built-in vim.pack.
--- Revisions are pinned in nvim-pack-lock.json (commit it to git).
-
 local M = {}
 
 local function gh(repo)
   return "https://github.com/" .. repo
 end
 
--- Loaded during startup.
 local eager = {
   { src = gh("nvim-mini/mini.nvim") },
   { src = gh("folke/snacks.nvim") },
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   { src = gh("nvim-treesitter/nvim-treesitter-textobjects"), version = "main" },
-  { src = gh("neovim/nvim-lspconfig") }, -- only its lsp/*.lua data is used
+  { src = gh("neovim/nvim-lspconfig") },
   { src = gh("b0o/SchemaStore.nvim") },
 }
 
--- Installed up front, loaded on first use through M.load().
 local deferred = {
   { src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
   { src = gh("rafamadriz/friendly-snippets") },
@@ -29,7 +24,6 @@ local deferred = {
   { src = gh("igorlfs/nvim-dap-view"), version = vim.version.range("1.*") },
 }
 
--- Hooks must exist before the first vim.pack.add().
 vim.api.nvim_create_autocmd("PackChanged", {
   group = vim.api.nvim_create_augroup("ak.pack", {}),
   callback = function(ev)
@@ -50,9 +44,6 @@ vim.pack.add(deferred, { confirm = false, load = function() end })
 
 local loaded = {}
 
---- packadd once, then run `setup`.
----@param names string|string[]
----@param setup? fun()
 function M.load(names, setup)
   names = type(names) == "table" and names or { names }
   if loaded[names[1]] then
@@ -67,7 +58,6 @@ function M.load(names, setup)
   end
 end
 
---- Run `fn` once on the first matching event.
 function M.on(event, fn, pattern)
   vim.api.nvim_create_autocmd(event, {
     group = vim.api.nvim_create_augroup("ak.lazy", { clear = false }),

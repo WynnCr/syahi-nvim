@@ -1,15 +1,11 @@
--- Where am I? A winbar showing the symbols around the cursor
--- (namespace > class > function), taken from the language server.
 local M = {}
 
 local enabled = true
-local symbols = {} ---@type table<integer, table[]>   buffer -> DocumentSymbol[]
-local shown = {} ---@type table<integer, string>      buffer -> last rendered text
-local timers = {} ---@type table<integer, uv.uv_timer_t>
+local symbols = {}
+local shown = {}
+local timers = {}
 
-local hidden_kinds = { [13] = true, [14] = true } -- Variable, Constant (locals in lua_ls)
--- The winbar does not know which window it is drawn for, so each window's
--- expression carries its own id.
+local hidden_kinds = { [13] = true, [14] = true }
 local marker = "ak.ui.breadcrumbs"
 local function expr_for(win)
   return ("%%{%%v:lua.require'ak.ui.breadcrumbs'.get(%d)%%}"):format(win)
@@ -36,7 +32,6 @@ local function contains(range, row, col)
   return true
 end
 
---- Chain of symbols that enclose the position.
 local function chain(list, row, col, out)
   for _, sym in ipairs(list or {}) do
     if sym.range and contains(sym.range, row, col) then
@@ -67,7 +62,6 @@ local function render(buf, win)
     local glyph, hl = icon(sym.kind)
     items[#items + 1] = { text = glyph .. " " .. sym.name, hl = hl }
   end
-  -- Drop the outer symbols first when the window is narrow.
   local function plain_width(from)
     local w = vim.fn.strdisplaywidth(file)
     for i = from, #items do
@@ -125,7 +119,6 @@ local function request(buf)
     if err or not result or not vim.api.nvim_buf_is_valid(buf) then
       return
     end
-    -- SymbolInformation (flat) has no ranges to nest by; use DocumentSymbol servers only.
     if result[1] and not result[1].range then
       result = {}
     end
@@ -137,7 +130,6 @@ local function request(buf)
   end, buf)
 end
 
---- Show the winbar in a window that displays a buffer with symbols.
 function M.attach_window(win)
   if not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_config(win).relative ~= "" then
     return
@@ -190,7 +182,6 @@ function M.setup()
       end
     end,
   })
-  -- Follow the cursor, redrawing only when the text would change.
   vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
     group = group,
     callback = function(ev)

@@ -1,4 +1,3 @@
--- C and C++
 local clang_format_style = "{BasedOnStyle: LLVM, IndentWidth: 4, ColumnLimit: 100, PointerAlignment: Left}"
 local warn = "-Wall -Wextra -Wshadow"
 local cmake =
@@ -10,7 +9,6 @@ return {
   tools = { "clangd", "clang-format", "codelldb" },
   servers = {
     clangd = {
-      -- Used only for files with no compile_commands.json or compile_flags.txt.
       init_options = { fallbackFlags = { "-Wall", "-Wextra", "-Wshadow" } },
       cmd = {
         "clangd",
@@ -26,7 +24,6 @@ return {
   formatters = { c = { "clang-format" }, cpp = { "clang-format" } },
   formatter_config = {
     ["clang-format"] = {
-      -- A project's .clang-format always wins; otherwise use the style above.
       prepend_args = function(_, ctx)
         local found = vim.fs.find({ ".clang-format", "_clang-format" }, { upward = true, path = ctx.dirname })
         return found[1] and {} or { "--style=" .. clang_format_style }
